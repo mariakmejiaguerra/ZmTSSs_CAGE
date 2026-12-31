@@ -44,7 +44,7 @@ SRR2078290 \
 SRR2078291 \
 SRR2078292)
 
-#READ_GROUP_ARRAY holds the id for the read group
+#SAMPLE_ARRAY holds the taxa/tissue/bioreplicate information for naming
 SAMPLE_ARRAY=(\
 B73_shoot \
 B73_shoot \
@@ -55,7 +55,7 @@ Mo17_shoot \
 Mo17_root \
 Mo17_root)
 
-#SAMPLE_RRAY holds the taxa/tissue/bioreplicate information for naming
+#READ_GROUP_ARRAY holds the id for the read group
 READ_GROUP_ARRAY=(\
 SRR2078285_GATCAGCAG \
 SRR2078286_ACACAGCAG \
@@ -76,9 +76,9 @@ SRR2078292_CTTCAGCAG)
 for((i=0;i<${#SAMPLE_ARRAY[@]};i++));
 do
 	#set up variables
-	SAMPLE = ${working_dir}/${PREFIX_TAGS[i]}"_demultiplexed_trimmed_filtered.fastq"
-	SORTED_BAM_1 = ${working_dir}/${PREFIX_TAGS[i]}_sorted.bam
-    FILTERED_BAM = ${working_dir}/${PREFIX_TAGS[i]}_sorted_mapq_20.bam
+	SAMPLE=${working_dir}/${PREFIX_TAGS[i]}"_demultiplexed_trimmed_filtered.fastq"
+	SORTED_BAM_1=${working_dir}/${PREFIX_TAGS[i]}_sorted.bam
+    FILTERED_BAM=${working_dir}/${PREFIX_TAGS[i]}_sorted_mapq_20.bam
 
 	#1b. assuming that files were downloaded from the SRA and converted individually into fastq files
 	#reads already demultiplexed and trimmed to release the CAGE tag
